@@ -82,6 +82,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 
 <footer><div class="toran"></div><p><span data-en="Jai Mata Di">॥ जय माता दी ॥</span><br>© सराय बख्श नवयुवक पूजा समिति, गड़खा, सारण</p></footer>
 <button id="wa" data-en="Invite on WhatsApp">WhatsApp पर निमंत्रण</button>
+<dialog id="inv" style="text-align:center"><img id="invimg" alt="निमंत्रण कार्ड" style="max-height:74vh;display:block;margin:auto"><p><button id="invsend">WhatsApp पर भेजें</button> <button id="invx">बंद करें</button></p></dialog>
 <dialog id="lb"><img id="lbi" alt=""></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -148,7 +149,26 @@ document.querySelectorAll("[data-en]").forEach(n=>n.firstChild.textContent=en?n.
 document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=en?n.dataset.ph:n.dataset.hp);render()};
 function render(){tick();fest();team();band();upi()}
 function upi(){if(!CFG.upiId)return;const a=el("a",T("UPI ऐप से भुगतान करें","Pay with a UPI app"),"btn");a.href=`upi://pay?pa=${encodeURIComponent(CFG.upiId)}&pn=${encodeURIComponent(CFG.upiName)}&cu=INR`;$("upi").replaceChildren(`UPI ID: ${CFG.upiId} (${CFG.upiName}) `,a)}
-$("wa").onclick=()=>{const n=nextF();window.open("https://wa.me/?text="+encodeURIComponent(`🙏 सराय बख्श नवयुवक पूजा समिति की ओर से ${n?n.h:"पूजा"} पर आप सपरिवार सादर आमंत्रित हैं।\n${location.href.split("#")[0]}`))};
+let invBlob=null;
+const load1=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.src=src});
+const invText=n=>`🚩 *${n.h}* की हार्दिक शुभकामनाएँ 🚩\n\n🙏 सराय बख्श नवयुवक पूजा समिति की ओर से आप सपरिवार सादर आमंत्रित हैं।\n📅 ${n.t.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long",timeZone:"Asia/Kolkata"})}\n📍 सराय बख्श, गड़खा, सारण\n🔗 ${location.href.split("#")[0]}`;
+$("wa").onclick=async()=>{const n=nextF()||F[F.length-1];const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");
+await document.fonts.load("80px 'Rozha One'","अ").catch(()=>{});
+const [lg,art]=await Promise.all([load1(logo.src),load1(ART[F.indexOf(n)].replace("viewBox",encodeURIComponent('width="300" height="300" ')+"viewBox"))]);
+const g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#5a1245");g.addColorStop(1,"#1d051a");c.fillStyle=g;c.fillRect(0,0,1080,1350);
+c.strokeStyle="#ffc54a";c.lineWidth=6;c.strokeRect(30,30,1020,1290);c.lineWidth=2;c.strokeRect(46,46,988,1258);
+for(let x=60;x<=1020;x+=60){c.fillStyle="#ff7a00";c.beginPath();c.arc(x,70,24+(x%120?0:4),0,7);c.fill();c.fillStyle="#ffc54a";c.beginPath();c.arc(x,70,10,0,7);c.fill()}
+const t=(v,y,z,col,font="Hind")=>{c.fillStyle=col;c.font=`600 ${z}px '${font}', sans-serif`;c.textAlign="center";c.fillText(v,540,y,940)};
+c.save();c.beginPath();c.arc(540,240,113,0,7);c.clip();c.drawImage(lg,425,125,230,230);c.restore();t("॥ सादर निमंत्रण ॥",430,46,"#fff3dd");
+c.drawImage(art,390,465,300,300);t(n.h,875,112,"#ffc54a","Rozha One");
+c.fillStyle="#ff7a00";c.fillRect(150,915,780,90);t(n.t.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long",timeZone:"Asia/Kolkata"}),975,42,"#2a0926");
+t("आप सपरिवार सादर आमंत्रित हैं",1085,46,"#fff3dd");t("📍 सराय बख्श, गड़खा, सारण, बिहार",1150,36,"#fff3dd");
+t("निवेदक: सराय बख्श नवयुवक पूजा समिति",1240,40,"#ffc54a","Rozha One");
+$("invimg").src=cv.toDataURL("image/png");invBlob=await new Promise(r=>cv.toBlob(r,"image/png"));$("inv").showModal()};
+$("invsend").onclick=async()=>{const n=nextF()||F[F.length-1],file=new File([invBlob],"nimantran.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:invText(n)})}catch(e){}return}
+const a=el("a");a.href=$("invimg").src;a.download="nimantran.png";a.click();window.open("https://wa.me/?text="+encodeURIComponent(invText(n)))};
+$("invx").onclick=()=>$("inv").close();
 const db=CFG.supabaseUrl&&window.supabase?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
 const rs=n=>"₹"+Number(n).toLocaleString("en-IN");
 function row(a,b){const li=el("li");li.append(el("span",a),el("span",b));return li}
