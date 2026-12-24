@@ -2569,4 +2569,19 @@ $("nul").replaceChildren(...site.notices.map((n,i)=>{const li=row(n.t,""),e=el("
 const {data,error}=await db.from("id_cards").select("*");if(error){$("ml").textContent="पहले नया SQL चलाएँ।";return}
 $("ml").replaceChildren(...M.map(m=>{const c=data.find(k=>k.name===m[0]),li=row((c?"✅ ":"❌ ")+m[0],c?c.card_no:"कार्ड नहीं मिला"),b=el("button",c?"हटाएँ":"नंबर दर्ज करें");b.onclick=async()=>{if(c){if(confirm("कार्ड रद्द करें?"))await run(db.from("id_cards").delete().eq("card_no",c.card_no))}else{const no=prompt("कार्ड पर छपा नंबर (SBNPS-27-...)");if(!no)return;await run(db.from("id_cards").insert({card_no:no.trim().toUpperCase(),name:m[0],role:m[2]||"सदस्य"}))}admin()};li.append(b);return li}))}}
 apply();
+</script><style>
+#sky{opacity:.05}
+header{min-height:0;padding:22px 14px 34px}
+.halo{width:min(190px,48vw);margin-bottom:18px}.halo::before{inset:-9px}
+h1{font-size:clamp(1.8rem,7.4vw,3.6rem);text-shadow:0 2px 0 #8a2b00}
+header p{margin:8px 0}h3#nextName{margin:14px 0 0}#count div{width:70px}#count b{font-size:1.7rem}
+section{padding-top:36px}h2{font-size:1.7rem}a{color:var(--gold)}
+#nbar{background:#43123a;border-bottom:2px solid var(--or);padding:8px 14px}#nbar h2{display:none}#nbar .box,#nbar p{margin:4px 0;padding:0;background:none;border:0}
+#wa{font-size:.9rem;padding:10px 16px}
+#up{position:fixed;left:14px;bottom:14px;z-index:6;width:44px;height:44px;padding:0;border-radius:50%;font-size:1.3rem}
+</style><script>
+document.querySelectorAll('a[onclick^="scrollTo"]').forEach(a=>a.parentElement.remove());
+const nb=$("nl").parentElement;nb.id="nbar";nb.style.cssText="max-width:none;padding:8px 14px";
+const nshow=()=>nb.hidden=!(site.notices||[]).length;const ap0=apply;apply=function(){ap0();nshow()};nshow();
+const up=el("button","↑");up.id="up";up.hidden=true;up.setAttribute("aria-label","ऊपर जाएँ");up.onclick=()=>scrollTo({top:0,behavior:"smooth"});document.body.append(up);addEventListener("scroll",()=>up.hidden=scrollY<600);
 </script></body></html>
