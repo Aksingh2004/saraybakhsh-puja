@@ -2595,7 +2595,7 @@ const up=el("button","↑");up.id="up";up.hidden=true;up.setAttribute("aria-labe
 <script>
 let gi=0,hold=0;const gf=[...$("gal").children],gn=el("div");gn.id="gnav";
 const prev=el("button","‹ पिछला"),num=el("span"),next=el("button","अगला ›");gn.append(prev,num,next);$("gal").after(gn);
-function gshow(step){const v=gf.filter(f=>!f.hidden);gf.forEach(f=>f.classList.remove("cur"));if(!v.length){num.textContent="0";return}
+function gshow(step){const v=[...$("gal").children].filter(f=>!f.hidden);gf.forEach(f=>f.classList.remove("cur"));if(!v.length){num.textContent="0";return}
 gi=(gi+step+v.length)%v.length;v[gi].classList.add("cur");v[gi].querySelector("img").loading="eager";num.textContent=`${gi+1} / ${v.length}`}
 prev.onclick=()=>{hold=Date.now()+12000;gshow(-1)};next.onclick=()=>{hold=Date.now()+12000;gshow(1)};
 let sx=0;$("gal").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
@@ -2615,9 +2615,40 @@ const ap1=apply;apply=function(){ap1();gshow(0)};gshow(0);
 const top1=document.querySelector(".top");top1.querySelector("img").after(el("span","सराय बख्श पूजा समिति","ttl"));
 const mb=el("button","☰");mb.id="mb";mb.setAttribute("aria-label","Menu");top1.append(mb);
 const menu=el("dialog");menu.id="menu";document.body.append(menu);
-$("cchk").closest("section").id="idcheck";[...document.querySelectorAll("section")].pop().id="disc";
+$("cchk").closest("section").id="idcheck";{const d=document.querySelector('[data-en="Disclaimer"]').closest("section");d.id="disc";d.before($("contact"))}
 document.querySelector("header").id="home";document.querySelector("header #count").after($("wa"));
 const MI=[["home","🏠","होम","Home"],["fest","📅","त्योहार","Festivals"],["team","👥","समिति","Committee"],["idcheck","🪪","ID कार्ड जाँच","Check ID card"],["gallery","📸","गैलरी","Gallery"],["donate","🙏","सहयोग करें","Donate"],["acc","📒","आय-खर्च","Accounts"],["contact","📍","संपर्क और पूजा स्थल","Contact"],["disc","ℹ️","अस्वीकरण","Disclaimer"],["admin","🔐","एडमिन","Admin"]];
 function build(){const x=el("button","✕");x.id="mx";x.onclick=()=>menu.close();menu.replaceChildren(x,el("h3",T("मेन्यू","Menu")),...MI.map(([id,ic,h,e])=>{const a=el("a",ic+"  "+T(h,e));a.href="#"+id;a.onclick=()=>menu.close();return a}))}
 mb.onclick=()=>{build();menu.showModal()};menu.onclick=e=>{if(e.target===menu)menu.close()};
+</script><style>
+header .halo{width:min(150px,40vw)}#count{gap:6px}#count div{width:58px;padding:4px 0;border-radius:10px;border-width:1px}#count b{font-size:1.25rem;line-height:1.3}#count div{font-size:.75rem}
+#tg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px}#tg .m{width:auto}#tg .m img,#tg .m:nth-child(-n+3) img,#tg .ph{width:74px;height:74px;border-width:2px;outline-width:1px;font-size:1.7rem}#tg .m div:not(.ph){font-size:.82rem;line-height:1.3;margin-top:6px}#tg small{font-size:.75rem}
+#nbar{background:none;border:0}#nbar .box{position:relative;background:linear-gradient(135deg,#fff6dd,#ffe3ad);color:#3a1030;border:2px solid var(--or);border-radius:16px;padding:40px 16px 14px;margin:8px auto;max-width:640px;font-size:.95rem;box-shadow:0 6px 18px #0006}
+#nbar .box::before{content:"📢 समिति की सूचना";position:absolute;top:0;left:0;right:0;background:var(--or);color:#2a0926;font-weight:600;padding:3px 14px;border-radius:13px 13px 0 0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:auto}.cg .btn{display:block;margin:0;padding:12px 6px;border-radius:14px;text-align:center;line-height:1.4}.cg [hidden]{display:none}.cg #map{grid-column:1/-1}.cg .wa{background:#1fa855;color:#fff}
+#gal figure{position:relative;border:3px solid var(--gold);border-radius:18px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 10px 30px #0009}
+#gal figure img{display:block;border:0;border-radius:0;height:min(56vh,400px);object-fit:contain;background:#1d051a99;backdrop-filter:blur(18px)}
+#gal figure.cur{animation:fin .6s}@keyframes fin{from{opacity:.2}}
+#gal figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000d);padding:28px 10px 8px;font-weight:600}
+#gnav button{min-width:0;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.5rem}#gnav span{min-width:70px;text-align:center}
+</style>
+<script>
+const WA="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent("🙏 *जय माता दी* 🙏\n\nनमस्कार, सराय बख्श नवयुवक पूजा समिति 🚩\n\n👤 मेरा नाम: \n💬 विषय: पूजा / सहयोग के बारे में जानकारी\n\nधन्यवाद! 🌼🪔");
+const cg=$("map").parentElement;cg.className="cg";const wal=[...cg.querySelectorAll("a")].find(a=>a.href.includes("wa.me"));wal.href=WA;wal.className="btn wa";wal.textContent="💬 WhatsApp";$("call").textContent="📞 कॉल करें";$("map").textContent="📍 पूजा स्थल Google Maps पर";cg.replaceChildren(wal,$("call"),$("map"));
+$("prev");prev.textContent="‹";next.textContent="›";prev.setAttribute("aria-label","पिछला");next.setAttribute("aria-label","अगला");
+const sn=$("sp").parentElement;sn.querySelector("h3").textContent="संपर्क नंबर बदलें";sn.insertBefore(el("p","कॉल बटन इसी नंबर पर फ़ोन लगाएगा।"),$("sp"));
+const abox=el("div",null,"box");abox.innerHTML='<h3>नई फोटो जोड़ें</h3><input type="file" id="af" accept="image/*"><input id="ac" placeholder="फोटो के नीचे क्या लिखें"><button id="ab">फोटो अपलोड करें</button><div id="al"></div>';$("ap").parentElement.before(abox);$("ap").parentElement.querySelector("h3").textContent="पुरानी फोटो छिपाएँ / हटाएँ";
+site.added=[];
+function extra(){$("gal").querySelectorAll(".added").forEach(f=>f.remove())}
+function addFigs(){(site.added||[]).forEach(p=>{const f=el("figure",null,"added"),i=pic(p.url,p.cap);i.onclick=()=>{$("lbi").src=p.url;$("lb").showModal()};f.style.margin="0";f.append(i,el("figcaption",p.cap));$("gal").append(f)});
+[...$("gal").children].forEach(f=>f.style.backgroundImage=`url("${f.querySelector("img").getAttribute("src")}")`);
+$("al").replaceChildren(...(site.added||[]).map((p,n)=>{const w=el("p"),i=pic(p.url),b=el("button","Delete");i.style.cssText="width:60px;height:60px;object-fit:cover;vertical-align:middle;margin-right:10px";b.onclick=async()=>{if(!confirm("यह फोटो हमेशा के लिए हटाएँ?"))return;await db.storage.from("gallery").remove([p.path]);site.added.splice(n,1);save()};w.append(i,b);return w}))}
+const ap2=apply;apply=function(){extra();ap2();addFigs();gshow(0)};
+$("ab").onclick=async()=>{const file=$("af").files[0];if(!db||!file){alert("पहले फोटो चुनें।");return}$("ab").disabled=true;
+try{const im=await load1(URL.createObjectURL(file)),lg=await load1(logo.src),k=Math.min(1,1000/Math.max(im.width,im.height)),c=el("canvas");c.width=im.width*k;c.height=im.height*k;const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);
+const n=c.width*.14;x.globalAlpha=.3;x.beginPath();x.arc(c.width-n/2-12,c.height-n/2-12,n/2,0,7);x.save();x.clip();x.drawImage(lg,c.width-n-12,c.height-n-12,n,n);x.restore();
+const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.75)),path=Date.now()+".jpg",{error}=await db.storage.from("gallery").upload(path,blob,{contentType:"image/jpeg"});if(error)throw error;
+(site.added=site.added||[]).push({path,cap:$("ac").value.trim(),url:db.storage.from("gallery").getPublicUrl(path).data.publicUrl});await save();$("af").value=$("ac").value="";alert("फोटो जुड़ गई।")}
+catch(e){alert("फोटो नहीं जुड़ी: "+(e.message||e))}$("ab").disabled=false};
+apply();
 </script></body></html>
