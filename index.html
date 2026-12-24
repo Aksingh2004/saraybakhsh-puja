@@ -2584,4 +2584,23 @@ document.querySelectorAll('a[onclick^="scrollTo"]').forEach(a=>a.parentElement.r
 const nb=$("nl").parentElement;nb.id="nbar";nb.style.cssText="max-width:none;padding:8px 14px";
 const nshow=()=>nb.hidden=!(site.notices||[]).length;const ap0=apply;apply=function(){ap0();nshow()};nshow();
 const up=el("button","↑");up.id="up";up.hidden=true;up.setAttribute("aria-label","ऊपर जाएँ");up.onclick=()=>scrollTo({top:0,behavior:"smooth"});document.body.append(up);addEventListener("scroll",()=>up.hidden=scrollY<600);
-</script></body></html>
+</script><style>
+#sky{opacity:.14}header::before{background:linear-gradient(#2a092670,#2a0926a6 55%,var(--bg))}
+.sum{display:block;text-align:left}.sum>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 2px;border-bottom:1px solid var(--line)}.sum>div:last-child{border:0}.sum b{display:inline;white-space:nowrap}
+#upi{overflow-wrap:anywhere}#upi br{display:none}#upi button,#upi .btn{display:block;width:100%;max-width:320px;margin:10px auto;padding:12px;text-align:center;line-height:1.4}
+#gal{columns:auto;max-width:520px;margin:auto}#gal figure{display:none}#gal figure.cur{display:block}
+#gal img{height:min(68vh,520px);width:100%;object-fit:contain;background:#1d051a;margin:0}#gal figcaption{text-align:center;padding:8px}
+#gnav{display:flex;justify-content:center;align-items:center;gap:14px}#gnav button{min-width:104px}
+</style>
+<script>
+let gi=0,hold=0;const gf=[...$("gal").children],gn=el("div");gn.id="gnav";
+const prev=el("button","‹ पिछला"),num=el("span"),next=el("button","अगला ›");gn.append(prev,num,next);$("gal").after(gn);
+function gshow(step){const v=gf.filter(f=>!f.hidden);gf.forEach(f=>f.classList.remove("cur"));if(!v.length){num.textContent="0";return}
+gi=(gi+step+v.length)%v.length;v[gi].classList.add("cur");v[gi].querySelector("img").loading="eager";num.textContent=`${gi+1} / ${v.length}`}
+prev.onclick=()=>{hold=Date.now()+12000;gshow(-1)};next.onclick=()=>{hold=Date.now()+12000;gshow(1)};
+let sx=0;$("gal").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("gal").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)(d<0?next:prev).click()},{passive:true});
+setInterval(()=>{if(Date.now()>hold&&!$("lb").open)gshow(1)},4000);
+const ap1=apply;apply=function(){ap1();gshow(0)};gshow(0);
+</script><style>#gal img{height:min(54vh,440px)}#upi{font-size:.92rem}body.nofab #wa,body.nofab #up{display:none}</style>
+<script>{const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle("nofab",seen.size>0)},{threshold:.2});[$("gallery"),$("donate")].forEach(x=>io.observe(x))}</script></body></html>
