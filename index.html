@@ -2651,4 +2651,49 @@ const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.75)),path=Date.now()+".
 (site.added=site.added||[]).push({path,cap:$("ac").value.trim(),url:db.storage.from("gallery").getPublicUrl(path).data.publicUrl});await save();$("af").value=$("ac").value="";alert("फोटो जुड़ गई।")}
 catch(e){alert("फोटो नहीं जुड़ी: "+(e.message||e))}$("ab").disabled=false};
 apply();
+</script><style>
+.toran{height:5px;background:linear-gradient(90deg,var(--or),var(--gold),var(--or))}
+.top{background:linear-gradient(135deg,#1d051a,#4a1040);border-bottom:2px solid var(--gold);padding:8px 14px;box-shadow:0 4px 16px #0007}
+.top>img{border:2px solid var(--gold)}.ttl{font-size:1.1rem;line-height:1.25}.ttl small{display:block;font:600 .72rem Hind,sans-serif;color:var(--ink);opacity:.8}
+#lang{background:none;color:var(--gold);border:1px solid var(--gold);padding:3px 11px;font-size:.85rem}#mb{border:1px solid var(--gold);color:var(--gold);width:38px;height:36px;padding:0;font-size:1.3rem}
+h1{text-shadow:0 2px 10px #000a}header>p[style*="absolute"]{display:none}header{padding-bottom:22px}
+#tg{grid-template-columns:repeat(6,1fr)}#tg .m{grid-column:span 2}
+#tg .m:nth-child(-n+3){background:linear-gradient(160deg,#5a1a4a,#2f0a29);border:1px solid var(--gold);border-radius:18px;padding:16px 6px 12px;box-shadow:0 8px 22px #0007}
+#tg .m:nth-child(1){grid-column:1/-1}#tg .m:nth-child(2),#tg .m:nth-child(3){grid-column:span 3}
+#tg .m:nth-child(-n+3) img{width:108px;height:108px;border-width:4px}#tg .m:first-child img{width:150px;height:150px}
+#tg .m:nth-child(-n+3) div:not(.ph){font-size:1.05rem}#tg .m:nth-child(-n+3) small{display:inline-block;background:var(--or);color:#2a0926;border-radius:20px;padding:1px 14px;margin-top:6px}
+#nbar .box{display:none}#nbox{max-width:640px;margin:6px auto;background:#fff8e8;color:#3a1030;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 6px 18px #0006}
+#nbox h4{margin:0;background:linear-gradient(90deg,var(--or),var(--gold));color:#2a0926;padding:7px 14px;font-size:1rem}
+#nbox ol{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto}#nbox li{display:block;padding:10px 14px;border-bottom:1px dashed #d9a441;font-size:.93rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+#nbox li small{display:block;color:#a14a00;font-weight:600}
+textarea{width:100%;min-height:96px;padding:11px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#nul li{display:block}#nul p{margin:0 0 8px;white-space:pre-line;overflow-wrap:anywhere}#nul button{margin-right:8px;padding:5px 16px;font-size:.9rem}
+#wg{max-width:340px;margin:auto;background:linear-gradient(160deg,#25d366,#0e7a45);border-radius:22px;padding:20px;text-align:center;color:#fff}
+#wg img{width:190px;background:#fff;border-radius:14px;padding:6px;display:block;margin:10px auto}#wg .btn{display:block;background:#fff;color:#0b6b34;padding:12px}
+#up{left:auto;right:12px;width:38px;height:38px;font-size:1.1rem;opacity:.85}
+footer p.cr{font-size:.85rem;opacity:.85;padding:0 14px}
+</style>
+<script>
+$("lang").addEventListener("click",()=>fd());
+{const t=document.querySelector(".ttl");t.textContent="सराय बख्श पूजा समिति";t.append(el("small","गड़खा • सारण • बिहार"))}
+const fd2=()=>{const p=$("nextName").nextElementSibling;if(p)p.textContent=p.textContent.replace("📅 ","")};fd2();$("lang").addEventListener("click",fd2);
+{const h=document.querySelector("#acc h2");h.dataset.hi="सहयोग और आय-खर्च";h.dataset.en="Contributions and accounts";h.firstChild.textContent=en?h.dataset.en:h.dataset.hi}
+const GL="https://chat.whatsapp.com/DmC0pWslb1r2fzBw7UJLJ3";
+const wsec=el("section");wsec.id="group";wsec.innerHTML='<h2>हमारे WhatsApp ग्रुप से जुड़ें</h2><div id="wg"><b>सराय बख्श नवयुवक पूजा समिति 🚩</b><img id="wqr" alt="ग्रुप QR"><a class="btn" id="wj" target="_blank" rel="noopener">💬 ग्रुप में शामिल हों</a></div>';
+$("contact").before(wsec);{const q=qrcode(0,"M");q.addData(GL);q.make();$("wqr").src=q.createDataURL(6,8);$("wj").href=GL}
+MI.splice(MI.findIndex(m=>m[0]==="contact"),0,["group","💬","WhatsApp ग्रुप","WhatsApp group"]);
+const nbox=el("div");nbox.id="nbox";nbox.append(el("h4","📢 समिति की सूचना"),el("ol"));nb.append(nbox);
+function nlist(){nbox.lastChild.replaceChildren(...[...(site.notices||[])].reverse().map(n=>{const li=el("li",n.t);li.prepend(el("small",new Date(n.d).toLocaleDateString("hi-IN",{day:"numeric",month:"long"})));return li}))}
+{const old=$("nt"),ta=el("textarea");ta.id="nt";ta.placeholder="नई सूचना लिखें…";if(old)old.replaceWith(ta)}
+let edit=-1;
+if(db&&$("na")){$("na").onclick=async()=>{const t=$("nt").value.trim();if(!t)return;if(edit>=0&&site.notices[edit])site.notices[edit].t=t;else site.notices.push({t,d:Date.now()});edit=-1;$("na").textContent="जोड़ें";$("nt").value="";await save()};
+const a0=admin;admin=async function(){await a0();$("nul").replaceChildren(...site.notices.map((n,i)=>{const li=el("li"),e=el("button","Edit"),r=el("button","Delete");e.onclick=()=>{edit=i;$("nt").value=n.t;$("na").textContent="अपडेट करें";$("nt").focus()};r.onclick=()=>{if(confirm("सूचना हटाएँ?")){site.notices.splice(i,1);edit=-1;save()}};li.append(el("p",n.t),e,r);return li}));
+const {data,error}=await db.from("donations").select("*").eq("method","online").order("created_at",{ascending:false});if(error)return;
+const w=data.filter(r=>!r.approved),ok=data.filter(r=>r.approved);
+if(!w.length)$("pend").replaceChildren(el("li","✅ अभी कोई भुगतान जाँच के लिए बाकी नहीं है।"));
+$("plog").replaceChildren(...ok.map(r=>row(`${r.name} · UTR ${r.utr||"-"}`,rs(r.amount))))}
+const box=$("pend").parentElement,rf=el("button","🔄 दोबारा जाँचें");rf.onclick=async()=>{await pending();admin()};box.append(rf,el("h3","जाँचे हुए भुगतान"));const ul=el("ul");ul.id="plog";box.append(ul)}
+const ap3=apply;apply=function(){ap3();nlist()};
+{const f=document.querySelector("footer");const p=f.querySelector("p");p.className="cr";const set=()=>p.textContent=T("॥ जय माता दी ॥ © 2026 सराय बख्श नवयुवक पूजा समिति। सर्वाधिकार सुरक्षित।","॥ Jai Mata Di ॥ © 2026 Saray Bakhsh Navyuvak Puja Samiti. All rights reserved.");set();$("lang").addEventListener("click",set)}
+apply();
 </script></body></html>
