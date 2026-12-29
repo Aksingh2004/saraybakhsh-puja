@@ -2544,7 +2544,7 @@ try{if(list[0])setTimeout(()=>localStorage.setItem("seen",list[0].d),4000)}catch
 const off=i=>site.hidden.includes(i)||site.deleted.includes(i);[...$("gal").children].forEach((f,i)=>f.hidden=off(i));[0,1,2,3,5].forEach((g,k)=>slides[k].style.display=off(g)?"none":"");callShow();upi()};
 if(db){
 $("in").onclick=async()=>{let v=$("em").value.trim().toLowerCase(),p=$("pw").value;if(!v||!p){alert("ID और पासवर्ड दोनों भरें।");return}if(!v.includes("@"))v+="@saraybakhsh.example";
-const {error}=await db.auth.signInWithPassword({email:v,password:p});if(error){alert(/invalid/i.test(error.message)?"❌ ID या पासवर्ड गलत है। ID जैसे: admin1":"Login नहीं हुआ: "+error.message);return}location.hash="admin";location.reload()};
+const {error}=await db.auth.signInWithPassword({email:v,password:p});if(error){alert(/invalid/i.test(error.message)?"❌ ID या पासवर्ड गलत है। ID जैसे: admin1":"Login नहीं हुआ: "+error.message);return}history.replaceState(null,"","#admin");$("pw").value="";$("login").hidden=true;$("panel").hidden=false;if(typeof pending==="function")pending();admin();if(typeof load==="function")load()};
 const P=$("panel"),bar=H("div",'<b id="who"></b><p id="today"></p>',null,"box");P.prepend(bar);bar.prepend($("out"));$("out").style.float="right";$("out").textContent="Logout";
 bar.after($("p1").parentElement,$("nid").parentElement);$("sn").hidden=true;
 const flt=H("div",'<h3>तारीख से हिसाब</h3><input type="date" id="from"><input type="date" id="to"><button id="go">दिखाएँ</button> <button id="fp">PDF / Print</button><div id="fr"></div>',P,"box");
@@ -3263,7 +3263,7 @@ html.ld #nsheet,html.ld #nfab{visibility:hidden!important}html.ld.noj::after{con
 #admin #panel li{padding:5px 2px!important;margin:0!important;font-size:.82rem!important;line-height:1.35}
 </style>
 <script>
-if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="admload";al.hidden=true;al.textContent="लोड हो रहा है…";L.after(al);
+if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="admload";al.hidden=true;al.innerHTML="<i></i>Loading…";L.after(al);
 let run9,again=false,ready=false,C=null,warm=false;const RF=window.fetch.bind(window),seen=new Map();
 let old=[];try{old=JSON.parse(localStorage.getItem("aq")||"[]")}catch(e){}
 const get=(k,u,o)=>{let p=C.get(k);if(!p){p=RF(u,o);C.set(k,p);p.catch(()=>C&&C.delete(k))}return p};
@@ -3277,6 +3277,18 @@ admin=function(){if(run9){again=true;return run9}if(!ready){P.classList.add("bus
 C=new Map();warm=false;seen.clear();return run9=(async()=>{try{do{again=false;await real()}while(again);ready=true}finally{clearTimeout(t);done();run9=null;C=null;if(seen.size){old=[...seen.values()].slice(0,30);try{localStorage.setItem("aq",JSON.stringify(old))}catch(e){}}}})()};
 const go=B.onclick;B.onclick=async e=>{L.classList.add("wait");al.hidden=false;try{await go.call(B,e)}finally{const{data}=await db.auth.getSession();if(!data.session||(!run9&&ready))done()}};
 db.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT"){ready=false;done()}});
+const O=g("out"),off=O&&O.onclick;if(off)O.onclick=async e=>{await off.call(O,e);location.reload()};
 if(!P.hidden)admin()}
 </script>
+<style>
+/* सूचना: एक बॉर्डर, हल्का एनिमेशन */
+#nsheet{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;overscroll-behavior:contain}
+#nsheet>*{margin:0!important;border:1.5px solid #ffc54a!important;border-radius:16px!important;box-shadow:0 8px 24px #0007!important;outline:0!important;overflow:hidden;animation:none!important;transition:none!important}
+#nsheet>*::before,#nsheet>*::after{display:none!important}
+#nsheet.open{animation:nsin .3s ease-out}@keyframes nsin{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
+/* लोडिंग */
+#admload{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0!important;color:#6b1d52!important;letter-spacing:1px}
+#admload[hidden]{display:none}#admload::before{display:none!important}
+#admload i{width:46px;height:46px;border-radius:50%;border:4px solid #6b1d5222;border-top-color:#ff9a1f;border-bottom-color:#6b1d52;animation:al .9s cubic-bezier(.5,.15,.5,.85) infinite}
+</style>
 </body></html>
